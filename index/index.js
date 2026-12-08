@@ -1,6 +1,5 @@
 const ligne = 3;
 
-// L'API n'a pas de "tendances" : on choisit nous-mêmes une liste de films populaires
 const TENDANCES = [
     "Dune: Part Three", "Oppenheimer", "Avengers: doomsday", "Spider-man: brand new day", "Top Gun: Maverick", "Interstellar", "cars 3"];
 
@@ -25,6 +24,10 @@ window.addEventListener("load", () => {
         const title = document.createElement("h3");
         title.textContent = movie.Title;
 
+        const description = document.createElement("p");
+        description.textContent = movie.Plot.slice(0,75) + "...";
+
+
         const link = document.createElement("a");
         link.setAttribute("href", "../movie/movie.html");
         link.textContent = "En savoir plus";
@@ -34,6 +37,7 @@ window.addEventListener("load", () => {
 
         film.appendChild(img);
         film.appendChild(title);
+        film.appendChild(description);
         film.appendChild(link);
         return film;
     }
